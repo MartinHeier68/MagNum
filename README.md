@@ -82,6 +82,22 @@ Mixing `#` and `!` directly within the same column causes sorting conflicts. To 
 
 
 
+## Comparison Table
+
+| Decimal Value | Standard Mode (`EE#M`) | Sub-Unit Mode (`EE!M`) | Offset Mode (Zero = `50`) | Numeric Range `[min, max)` |
+| :--- | :---: | :---: | :---: | :--- |
+| `0` | `00#0` | *n/a* | `00#0` | `0` |
+| `0.001` | *n/a* | `03!1` | `47#1` | `[0.001, 0.002)` |
+| `0.05` | *n/a* | `02!5` | `48#5` | `[0.05, 0.06)` |
+| `0.5` | *n/a* | `01!5` | `49#5` | `[0.5, 0.6)` |
+| `5` | `00#5` | *n/a* | `50#5` | `[5, 6)` |
+| `12` | `01#1` | *n/a* | `51#1` | `[10, 20)` |
+| `500` | `02#5` | *n/a* | `52#5` | `[500, 600)` |
+| `12,400` | `04#1` | *n/a* | `54#1` | `[10,000, 20,000)` |
+| `999,999` | `05#9` | *n/a* | `55#9` | `[900,000, 1,000,000)` |
+
+
+
 
 
 ## Python Reference Implementation (`magnum.py`)
