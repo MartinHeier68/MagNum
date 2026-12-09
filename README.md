@@ -14,7 +14,7 @@ MagNum stellt den zweistelligen Exponenten (`EE`) getrennt durch `#` vor die fü
 * Der Exponent `EE` gibt die Anzahl der Stellen nach der ersten Ziffer an (von `00` bis `99`, also bis zur Größenordnung $10^{99}$).
 * Die Zahl `0` wird als `00#0` dargestellt, `1` als `00#1` usw.
 * **Spannen-Regel:** Werte von `10` bis `19` werden als `01#1` dargestellt. Gedanklich ergänzt man für die Obergrenze der Spanne so viele Neunen hinter `M`, wie der Exponent angibt (z. B. `01#1` $\rightarrow$ `10` bis `19`, `02#5` $\rightarrow$ `500` bis `599`).
-* **Genauigkeit:** Standardmäßig besteht `M` aus einer Ziffer (`02#5`). Bei Bedarf können auch mehrere signifikante Ziffern verwendet werden (`04#12` für `12.000` bis `12.999`), sofern die Ziffernanzahl von `M` innerhalb eines Datensatzes einheitlich bleibt (oder mit Nullen aufgefüllt wird, z. B. `02#50`).
+* **Genauigkeit:** Standardmäßig besteht `M` aus einer Ziffer (`02#5`). Bei Bedarf können auch mehrere signifikante Ziffern verwendet werden (`04#1` für `10.000` bis `19.999`), sofern die Ziffernanzahl von `M` innerhalb eines Datensatzes einheitlich bleibt (oder mit Nullen aufgefüllt wird, z. B. `02#5`).
 
 Der Standard-Modus deckt positive Zahlen $\ge 0$ bis $10^{99}$ ab.
 
@@ -57,7 +57,7 @@ MagNum places a two-digit exponent (`EE`) separated by `#` ahead of the leading 
 * The exponent `EE` specifies the number of digits following the first digit (ranging from `00` to `99`, covering magnitudes up to $10^{99}$).
 * The value `0` is represented as `00#0`, `1` as `00#1`, and so on.
 * **Range Rule:** Values from `10` to `19` are written as `01#1`. To determine the upper bound of a range mentally, simply append as many `9`s after `M` as indicated by the exponent (e.g., `01#1` $\rightarrow$ `10` to `19`, `02#5` $\rightarrow$ `500` to `599`).
-* **Precision:** By default, `M` consists of a single digit (`02#5`). If higher precision is needed, multiple significant digits can be used (`04#12` for `12,000` to `12,999`), provided the digit length of `M` remains consistent across the dataset (or is right-padded with zeros, e.g., `02#50`).
+* **Precision:** By default, `M` consists of a single digit (`02#5`). If higher precision is needed, multiple significant digits can be used (`04#1` for `10,000` to `19,999`), provided the digit length of `M` remains consistent across the dataset (or is right-padded with zeros, e.g., `02#5`).
 
 The standard mode covers positive values $\ge 0$ up to $10^{99}$.
 
@@ -75,3 +75,33 @@ Mixing `#` and `!` directly within the same column causes sorting conflicts. To 
 * **Values $\ge 10$:** `50 + exponent` (e.g., `51#1` for `10–19`, `52#5` for `500–599`)
 * **Ones (`1` to `9`):** `50#1` to `50#9`
 * **Values $< 1$:** `50 - decimal places` (e.g., `49#5` for `0.5`, `47#1` for `0.001`)
+
+
+
+Markdown
+---
+
+## Python Reference Implementation (`magnum.py`)
+
+A zero-dependency Python reference implementation is included in [`magnum.py`](magnum.py). It enforces the strict 4-character `EE#M` format and requires Python 3.10 or higher.
+
+### Basic Usage
+
+```python
+from magnum import to_magnum, from_magnum
+
+# Standard mode (values >= 0, strict 4-character EE#M format)
+print(to_magnum(500))              # Output: "02#5"
+print(to_magnum(12400))            # Output: "04#1"
+
+# Decode back to numeric range [min, max)
+print(from_magnum("02#5"))         # Output: (500.0, 600.0)
+print(from_magnum("04#1"))         # Output: (10000.0, 20000.0)
+
+# Sub-unit mode (0 < x < 1)
+print(to_magnum(0.001, mode="subunit"))     # Output: "03!1"
+print(from_magnum("03!1", mode="subunit"))  # Output: (0.001, 0.002)
+
+# Offset mode (mixed datasets < 1 and >= 1, zero-point = 50)
+print(to_magnum(0.5, mode="offset"))        # Output: "49#5"
+print(to_magnum(500, mode="offset"))        # Output: "52#5"
