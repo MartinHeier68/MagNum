@@ -1,4 +1,8 @@
 # MagNum
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)
+![Release: v1.0.0](https://img.shields.io/github/v/release/MartinHeier68/MagNum)
+
 **Human-readable and lexicographically sortable magnitude number format (`EE#M`)**
 
 ## Das Problem
@@ -78,8 +82,7 @@ Mixing `#` and `!` directly within the same column causes sorting conflicts. To 
 
 
 
-Markdown
----
+
 
 ## Python Reference Implementation (`magnum.py`)
 
