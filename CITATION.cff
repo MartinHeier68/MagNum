@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use the MagNum format or reference implementation, please cite it as below."
+title: "MagNum: Human-Readable and Lexicographically Sortable Magnitude Number Format"
+version: 1.0.0
+date-released: 2026-12-10
+authors:
+  - family-names: "Heier"
+    given-names: "Martin"
+repository-code: "https://github.com/dein-name/MagNum"
+license: MIT
