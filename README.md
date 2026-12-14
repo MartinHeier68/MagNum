@@ -6,7 +6,8 @@
 **Human-readable and lexicographically sortable magnitude number format (`EE#M`)**
 
 ## Das Problem
-Wenn Zahlen als reine Zeichenketten (Strings) gespeichert werden – etwa in Dateinamen, Datenbank-Keys oder Log-Dateien –, schlägt die normale alphabetische (lexikografische) Sortierung fehl:
+Wenn Zahlen als reine Zeichenketten (Strings) gespeichert werden – etwa in Dateinamen, Datenbank-Keys oder Log-Dateien –, schlägt die normale alphabetische (lexikografische) Sortierung fehl und 
+unterschiedliche Längen oder Formatierungen erschweren die schnelle Erkennung der tatsächlichen numerischen Größe:
 
 * **Klassische Schreibweise (`12400` vs. `500`):** Als String gilt `"12400" < "500"`, weil `'1'` vor `'5'` sortiert.
 * **Wissenschaftliche Notation (`5e02` vs. `1.24e04`):** Als String gilt `"5e02" > "1.24e04"`, weil `'5'` nach `'1'` sortiert.
@@ -50,7 +51,7 @@ Ein direktes Mischen von `#` und `!` führt zu Sortierfehlern. Sollen Zahlen kle
 **Human-readable and lexicographically sortable magnitude number format (`EE#M`)**
 
 ## The Problem
-When numbers are stored as plain strings—such as in filenames, database keys, or log entries—standard alphabetical (lexicographical) sorting fails:
+When numbers are stored as plain strings—such as in filenames, database keys, or log entries—standard alphabetical (lexicographical) sorting fails, and differing lengths or formats make it difficult to quickly recognize the numbers’ actual numerical magnitude:
 
 * **Standard decimal notation (`12400` vs. `500`):** As strings, `"12400" < "500"` because `'1'` sorts before `'5'`.
 * **Scientific notation (`5e02` vs. `1.24e04`):** As strings, `"5e02" > "1.24e04"` because `'5'` sorts after `'1'`.
