@@ -10,7 +10,8 @@ Wenn Zahlen als reine Zeichenketten (Strings) gespeichert werden – etwa in Dat
 
 * **Klassische Schreibweise (`12400` vs. `500`):** Als String gilt `"12400" < "500"`, weil `'1'` vor `'5'` sortiert.
 * **Wissenschaftliche Notation (`5e02` vs. `1.24e04`):** Als String gilt `"5e02" > "1.24e04"`, weil `'5'` nach `'1'` sortiert.
-
+* **Suffixnotation (12K vs. 500):** Als String gilt 500 > 12K
+  
 ## Die Lösung: Magnitude Number Format (`EE#M`)
 MagNum stellt den zweistelligen Exponenten (`EE`) getrennt durch `#` vor die führende signifikante Ziffer (`M` = Mantisse/Matrix):
 
@@ -53,6 +54,7 @@ When numbers are stored as plain strings—such as in filenames, database keys, 
 
 * **Standard decimal notation (`12400` vs. `500`):** As strings, `"12400" < "500"` because `'1'` sorts before `'5'`.
 * **Scientific notation (`5e02` vs. `1.24e04`):** As strings, `"5e02" > "1.24e04"` because `'5'` sorts after `'1'`.
+* **Suffix notation (12K vs. 500):** As strings, 500 is considered greater than 12K because `'5'` sorts after `'1'`.
 
 ## The Solution: Magnitude Number Format (`EE#M`)
 MagNum places a two-digit exponent (`EE`) separated by `#` ahead of the leading significant digit (`M` = Mantissa):
