@@ -98,8 +98,7 @@ Mixing `#` and `!` directly within the same column causes sorting conflicts. To 
 | `500` | `02#5` | *n/a* | `52#5` | `[500, 600)` |
 | `12,400` | `04#1` | *n/a* | `54#1` | `[10,000, 20,000)` |
 | `999,999` | `05#9` | *n/a* | `55#9` | `[900,000, 1,000,000)` |
-
-
+| `-` | `--#-` | *n/a* | `--#-` | `Null or out of range`  |
 
 
 
